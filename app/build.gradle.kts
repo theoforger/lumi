@@ -81,11 +81,23 @@ android {
     }
 }
 
+// Debug-only tooling lives in src/debug; every other build type (release plus the
+// benchmarkRelease/nonMinifiedRelease types added by the baselineprofile plugin) gets the
+// no-op counterparts in src/nonDebug.
+androidComponents {
+    onVariants { variant ->
+        if (variant.buildType != "debug") {
+            variant.sources.java?.addStaticSourceDirectory("src/nonDebug/java")
+        }
+    }
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.datastore)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
@@ -93,8 +105,11 @@ dependencies {
 
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // JankStats: debug builds only (see src/debug and src/nonDebug).
+    debugImplementation(libs.androidx.metrics.performance)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 
     baselineProfile(project(":baselineprofile"))
 }

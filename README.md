@@ -5,7 +5,7 @@ A minimal, fast, text-first Android launcher. Three pages: widgets on the left, 
 - **Design & architecture:** [PLAN.md](PLAN.md)
 - **Roadmap:** [MILESTONES.md](MILESTONES.md)
 
-> Status: **M0 (Foundation)**. Lumi installs as a home app and shows a blank, transparent screen over the wallpaper.
+> Status: **M1 (Skeleton & core)**. Three swipeable placeholder pages over the wallpaper (the right one is a plain list of apps you can launch), with the app repository, haptics engine and settings store in place.
 
 ## Building
 
@@ -50,7 +50,13 @@ Both need a connected device.
 
 ```sh
 ./gradlew :app:generateBaselineProfile                       # regenerate the baseline/startup profile
-./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest    # cold-start macrobenchmark
+./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest    # cold/warm start + pager swipe macrobenchmarks
+```
+
+Debug builds log every janky frame to logcat via JankStats, which also works on devices that can't record Perfetto traces:
+
+```sh
+adb logcat -s LumiJank
 ```
 
 ## Licence

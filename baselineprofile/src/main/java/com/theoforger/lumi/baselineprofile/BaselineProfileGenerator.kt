@@ -11,8 +11,8 @@ import org.junit.runner.RunWith
  *
  * Run: `./gradlew :app:generateBaselineProfile` with a device connected.
  *
- * M0 journey is cold start only. Later milestones extend it to the full PLAN §5.2 journey:
- * cold start → swipe right → search → open app → home → swipe left.
+ * M1 journey: cold start → swipe through all three pages and back. Later milestones extend it to
+ * the full PLAN §5.2 journey: cold start → swipe right → search → open app → home → swipe left.
  */
 @RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {
@@ -26,5 +26,6 @@ class BaselineProfileGenerator {
     ) {
         pressHome()
         startActivityAndWait(homeIntent())
+        swipeThroughPages()
     }
 }

@@ -40,36 +40,46 @@ The order is deliberate: the app list (M2) comes before home (M3) because the fa
 **Goal:** The architecture everything else plugs into, measured from day one.
 
 ### Pager
-- [ ] Horizontal 3-page pager, starts on centre, no wrap-around
-- [ ] Home press while Lumi is in front → spring back to centre (`onNewIntent`). Home press while already on centre → no-op.
-- [ ] Back on any side page → return to centre
-- [ ] Left and right pages composed lazily (only when first approached)
+- [x] Horizontal 3-page pager, starts on centre, no wrap-around
+- [x] Home press while Lumi is in front → spring back to centre (`onNewIntent`). Home press while already on centre → no-op.
+- [x] Back on any side page → return to centre
+- [x] Left and right pages composed lazily (only when first approached)
 
 ### App repository
-- [ ] `AppRepository` built on `LauncherApps` covering all user profiles
-- [ ] `LauncherApps.Callback` → reactive `StateFlow<List<AppInfo>>`
-- [ ] On-disk snapshot of the app list, shown immediately on cold start and reconciled in the background
-- [ ] Launch via `startMainActivity` with source-bounds reveal animation
-- [ ] Record `firstInstallTime` and Lumi's first-run baseline time
+- [x] `AppRepository` built on `LauncherApps` covering all user profiles
+- [x] `LauncherApps.Callback` → reactive `StateFlow<List<AppInfo>>`
+- [x] On-disk snapshot of the app list, shown immediately on cold start and reconciled in the background
+- [x] Launch via `startMainActivity` with source-bounds reveal animation
+- [x] Record `firstInstallTime` and Lumi's first-run baseline time
 
 ### Haptics engine
-- [ ] `Haptics` with semantic events and per-API fallback table (PLAN §4)
-- [ ] Level setting (Off / Subtle / Full), with default chosen from actuator capability
-- [ ] Debouncing per event type
-- [ ] `PageSnap` wired to the pager as the first consumer
+- [x] `Haptics` with semantic events and per-API fallback table (PLAN §4)
+- [x] Level setting (Off / Subtle / Full), with default chosen from actuator capability
+- [x] Debouncing per event type
+- [x] `PageSnap` wired to the pager as the first consumer
 
 ### Settings & motion
-- [ ] Typed `Settings` in DataStore, with a versioned schema and a migration hook
-- [ ] `AppContainer` (manual DI)
-- [ ] `Motion` object holding shared spring specs; respects "Remove animations"
-- [ ] Theme: typography, text colour that adapts to `WallpaperColors`
+- [x] Typed `Settings` in DataStore, with a versioned schema and a migration hook
+- [x] `AppContainer` (manual DI)
+- [x] `Motion` object holding shared spring specs; respects "Remove animations"
+- [x] Theme: typography, text colour that adapts to `WallpaperColors`
 
 ### Measurement
-- [ ] Macrobenchmarks: cold start, warm start, pager swipe (`FrameTimingMetric`)
-- [ ] First baseline profile generated and checked in
-- [ ] JankStats logging in debug builds
+- [x] Macrobenchmarks: cold start, warm start, pager swipe (`FrameTimingMetric`)
+- [x] First baseline profile generated and checked in
+- [x] JankStats logging in debug builds
 
 **Exit:** Swiping between three placeholder pages holds the refresh rate on the reference device, with a tick on each snap. Cold start meets the TTID budget. Unit tests cover the repository and the snapshot.
+
+**Exit status (2026-11-26):**
+- Unit tests: 31 passing (repository, snapshot, settings serializer/migrations/store, haptics policy and fallback table).
+- `lumi_atd37` emulator (trend only, not comparable to hardware): cold TTID 109 ms without AOT, 96 ms with the baseline profile; warm TTID 18 ms.
+- Checked on the emulator: pager, Back to centre, Home to centre, app list, launch, and return-to-centre after launching an app.
+- Pixel 7 (Android 17, 90 Hz), release build with the baseline profile applied:
+  - Pager swipe: 0.62 % janky frames, P95 5 ms, P99 12–15 ms over 483 frames (`dumpsys gfxinfo`, 20 swipes, two runs). Meets the < 1 % / P95 budget.
+  - Cold start: `am start -W` reports 460–550 ms, but ~315 ms of that is the OS forking the process (`Start proc` → `Zygote: Process created`). The same gap shows up for OLauncher and Settings, so it's this phone's OS build. Fork → first draw is ~120 ms, and fork → `Displayed` ~137 ms, which is within the 250 ms budget. OLauncher's fork → `Displayed` is ~205 ms on the same phone.
+  - Removing the EmojiCompat startup initializer saved only 2–3 ms (noise), so it stays.
+- Still to check: the snap tick (by feel). `PagerBenchmark` needs a device with Perfetto frame timelines; neither the emulator nor this phone has one.
 
 ---
 
