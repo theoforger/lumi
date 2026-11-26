@@ -28,7 +28,7 @@ The order is deliberate: the app list (M2) comes before home (M3) because the fa
 - [x] R8 full mode on release, signing config via env vars
 - [x] `baselineprofile` and `benchmark` modules, each with one placeholder startup benchmark
 - [x] ktlint/detekt, Android lint with `warningsAsErrors` for perf/correctness categories
-- [ ] GitHub Actions: lint + unit tests + assembleRelease on every PR
+- [x] GitHub Actions: lint + unit tests + assembleRelease on every PR
 - [x] Choose a licence (see PLAN Open Question 1); add `LICENSE` and `README.md`
 
 **Exit:** Install → press Home → pick Lumi → see a blank, transparent screen over the wallpaper. CI passes.

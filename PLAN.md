@@ -1,6 +1,6 @@
 # Lumi — Project Plan
 
-A minimal, fast Android launcher inspired by [OLauncher](https://github.com/olauncher/olauncher).
+A minimal, fast Android launcher inspired by [OLauncher](https://github.com/tanujnotes/olauncher).
 Text-first, distraction-free, and built so every interaction feels instant, smooth and physically "right".
 
 ---
