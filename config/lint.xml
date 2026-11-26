@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Android lint policy: every warning in the Performance and Correctness categories fails the
+    build. Version-staleness checks are informational so CI doesn't break when new library
+    releases appear; bump those deliberately.
+-->
+<lint>
+    <issue id="Performance" severity="error" />
+    <issue id="Correctness" severity="error" />
+
+    <issue id="GradleDependency" severity="informational" />
+    <issue id="NewerVersionAvailable" severity="informational" />
+    <issue id="AndroidGradlePluginVersion" severity="informational" />
+    <issue id="OldTargetApi" severity="informational" />
+</lint>
